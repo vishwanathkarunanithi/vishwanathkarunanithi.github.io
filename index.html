@@ -4,204 +4,766 @@
 <meta charset="UTF-8">
 <title>Vishwanath Karunanithi | Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vishwanath Karunanithi — ECE Undergrad '27 | Embedded Systems, Edge AI & IoT | Ex-R&D Intern @ Grupo Antolin | NI CLAD Certified | Vice Chair @ IEEE ComSoc | Co-Founder @ SPARK R&D Labs.">
 
 <style>
+:root{
+    --bg:#f1f5f9;
+    --surface:#ffffff;
+    --surface-alt:#f8fafc;
+    --text:#0f172a;
+    --muted:#475569;
+    --border:#e2e8f0;
+    --primary:#1e3a8a;
+    --primary-dark:#172554;
+    --accent:#0284c7;
+    --gold:#d97706;
+    --emerald:#059669;
+    --nav-bg:#020617;
+    --shadow:0 10px 25px -5px rgba(15,23,42,0.08), 0 4px 10px -6px rgba(15,23,42,0.05);
+}
+body.dark{
+    --bg:#020617;
+    --surface:#0f172a;
+    --surface-alt:#1e293b;
+    --text:#f1f5f9;
+    --muted:#94a3b8;
+    --border:#1e293b;
+    --primary:#3b82f6;
+    --primary-dark:#1d4ed8;
+    --accent:#38bdf8;
+    --gold:#fbbf24;
+    --emerald:#34d399;
+    --nav-bg:#090d16;
+    --shadow:0 10px 25px -5px rgba(0,0,0,0.45);
+}
+
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
     margin:0;
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f4f6f8;
-    color:#1f2937;
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    transition:background 0.25s ease, color 0.25s ease;
 }
-body.dark{
-    background:#0f172a;
-    color:#e5e7eb;
-}
+
+/* HEADER / HERO */
 header{
-    background:#1e3a8a;
+    background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0369a1 100%);
     color:#ffffff;
     text-align:center;
-    padding:45px 20px;
+    padding:52px 20px 44px;
+    position:relative;
 }
-header img{
-    width:140px;
-    height:140px;
+.hero-inner{
+    max-width:1060px;
+    margin:0 auto;
+}
+header img.avatar{
+    width:138px;
+    height:138px;
+    object-fit:cover;
     border-radius:50%;
-    border:4px solid #ffffff;
-    margin-bottom:12px;
+    border:4px solid rgba(255,255,255,0.9);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    margin-bottom:14px;
 }
-header h1{margin:10px 0 4px}
-header p{margin:4px 0}
-header a{
+header h1{
+    margin:6px 0 6px;
+    font-size:clamp(1.85rem, 4vw, 2.6rem);
+    letter-spacing:-0.02em;
+}
+.subtitle{
+    font-size:1.03rem;
+    color:#e2e8f0;
+    margin:4px 0;
+}
+.domain-line{
+    font-size:0.95rem;
+    color:#bae6fd;
+    font-weight:600;
+    margin:8px 0 18px;
+}
+
+.stats-strip{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:18px auto 22px;
+    max-width:960px;
+}
+.stat-pill{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.22);
+    backdrop-filter:blur(6px);
     color:#ffffff;
-    font-weight:bold;
-    text-decoration:none;
+    padding:7px 14px;
+    border-radius:999px;
+    font-size:0.84rem;
+    font-weight:600;
 }
+.stat-pill.highlight{
+    background:rgba(251,191,36,0.18);
+    border-color:rgba(251,191,36,0.55);
+    color:#fef3c7;
+}
+
+.resume-btn-container{
+    margin-top:18px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 20px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:0.93rem;
+    text-decoration:none;
+    transition:transform 0.15s ease, background 0.2s ease;
+    cursor:pointer;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-master{
+    background:#ffffff;
+    color:#1e3a8a;
+}
+.btn-master:hover{background:#e2e8f0}
+.btn-secondary{
+    background:rgba(255,255,255,0.14);
+    color:#ffffff;
+    border:1px solid rgba(255,255,255,0.35);
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.24)}
+.social-links{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:16px;
+    font-size:0.94rem;
+}
+.social-links a{
+    color:#ffffff;
+    font-weight:600;
+    text-decoration:none;
+    opacity:0.92;
+}
+.social-links a:hover{
+    opacity:1;
+    text-decoration:underline;
+}
+
+/* STICKY NAV */
 nav{
-    background:#020617;
-    padding:12px;
-    text-align:center;
+    background:var(--nav-bg);
+    padding:10px 16px;
     position:sticky;
     top:0;
-    z-index:10;
+    z-index:50;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px 16px;
 }
 nav a{
-    color:#ffffff;
-    margin:0 12px;
+    color:#e2e8f0;
     text-decoration:none;
-    font-size:14px;
+    font-size:0.87rem;
+    font-weight:500;
+    padding:4px 6px;
+    border-radius:4px;
+    transition:color 0.2s, background 0.2s;
+}
+nav a:hover{
+    color:#ffffff;
+    background:rgba(255,255,255,0.1);
+}
+.nav-theme-btn{
+    background:rgba(255,255,255,0.12);
+    color:#ffffff;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:999px;
+    padding:5px 12px;
+    font-size:0.82rem;
+    font-weight:600;
+    cursor:pointer;
+}
+.nav-theme-btn:hover{background:rgba(255,255,255,0.22)}
+
+/* MAIN LAYOUT */
+main{
+    max-width:1120px;
+    margin:0 auto;
+    padding:12px 16px 40px;
 }
 section{
-    background:#ffffff;
-    margin:25px auto;
-    padding:25px;
-    max-width:1000px;
-    border-radius:10px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    margin:24px auto;
+    padding:28px;
+    border-radius:14px;
+    box-shadow:var(--shadow);
 }
-body.dark section{background:#020617}
 h2{
-    color:#1e3a8a;
-    margin-top:0;
+    color:var(--primary);
+    margin:0 0 8px;
+    font-size:1.45rem;
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
-.projects{
+.section-sub{
+    margin:0 0 20px;
+    color:var(--muted);
+    font-size:0.95rem;
+}
+
+/* OVERVIEW & EDUCATION */
+.edu-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+    margin-top:18px;
+}
+.edu-card{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    border-radius:10px;
+    padding:16px;
+}
+.edu-card h3{margin:0 0 4px; font-size:1rem}
+.edu-card p{margin:4px 0; font-size:0.9rem; color:var(--muted)}
+
+/* CREDENTIAL SPOTLIGHT & EXPERIENCE TIMELINE */
+.cred-card{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:linear-gradient(135deg, rgba(5,150,105,0.09), rgba(2,132,199,0.09));
+    border:1px solid rgba(5,150,105,0.35);
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:22px;
+}
+.cred-badge{
+    display:inline-block;
+    background:var(--emerald);
+    color:#ffffff;
+    font-size:0.74rem;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:999px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin-bottom:6px;
+}
+.cred-card h3{margin:2px 0 4px; font-size:1.12rem}
+.cred-meta{margin:0; font-size:0.9rem; color:var(--muted)}
+.btn-outline-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 14px;
+    border-radius:8px;
+    border:1px solid var(--primary);
+    color:var(--primary);
+    text-decoration:none;
+    font-size:0.85rem;
+    font-weight:600;
+    background:transparent;
+    transition:background 0.2s, color 0.2s;
+}
+.btn-outline-primary:hover{
+    background:var(--primary);
+    color:#ffffff;
+}
+
+.cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(245px, 1fr));
+    gap:14px;
+    margin-top:16px;
+}
+.cert-box{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-top:3px solid var(--emerald);
+    border-radius:10px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+.cert-issuer{
+    font-size:0.75rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--emerald);
+}
+.cert-box strong{
+    font-size:0.95rem;
+    line-height:1.35;
+}
+.cert-box span.cert-date{
+    font-size:0.83rem;
+    color:var(--muted);
+}
+.cert-box a{
+    margin-top:auto;
+    font-size:0.83rem;
+    font-weight:600;
+    color:var(--primary);
+    text-decoration:none;
+}
+.cert-box a:hover{text-decoration:underline}
+
+.timeline{
+    display:grid;
+    gap:16px;
+}
+.exp-card{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px;
+}
+.exp-header{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:6px;
+}
+.exp-title{
+    font-weight:700;
+    font-size:1.03rem;
+}
+.exp-date{
+    font-size:0.82rem;
+    font-weight:600;
+    color:var(--primary);
+    background:rgba(30,58,138,0.1);
+    padding:3px 10px;
+    border-radius:999px;
+}
+body.dark .exp-date{
+    background:rgba(59,130,246,0.18);
+}
+.exp-role{
+    font-size:0.92rem;
+    font-weight:600;
+    color:var(--accent);
+    margin-bottom:8px;
+}
+.exp-role a{color:var(--accent)}
+.exp-card ul{
+    margin:6px 0 0;
+    padding-left:18px;
+    color:var(--muted);
+    font-size:0.91rem;
+}
+.exp-card li{margin-bottom:4px}
+
+/* FILTER CHIPS */
+.filter-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
+}
+.filter-btn{
+    background:var(--surface-alt);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:0.85rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.2s ease;
+}
+.filter-btn.active,
+.filter-btn:hover{
+    background:var(--primary);
+    color:#ffffff;
+    border-color:var(--primary);
+}
+
+/* PROJECT CARDS */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
     gap:20px;
 }
 .project-card{
-    border:1px solid #e5e7eb;
-    border-radius:8px;
-    padding:15px;
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
 }
+.project-card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow);
+}
+.project-card.hidden{display:none}
 .project-card img{
     width:100%;
-    height:160px;
+    height:165px;
     object-fit:cover;
-    border-radius:6px;
+    border-radius:8px;
+    margin-bottom:12px;
+    border:1px solid var(--border);
+}
+.project-visual{
+    width:100%;
+    height:165px;
+    border-radius:8px;
+    margin-bottom:12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:14px;
+    color:#ffffff;
+    font-weight:700;
+}
+.visual-edgeanc{background:linear-gradient(135deg, #0f172a, #1d4ed8 60%, #0284c7)}
+.visual-quantum{background:linear-gradient(135deg, #312e81, #6d28d9 60%, #0ea5e9)}
+.visual-sop{background:linear-gradient(135deg, #064e3b, #059669 65%, #0d9488)}
+.visual-dart{background:linear-gradient(135deg, #7c2d12, #c2410c 60%, #f59e0b)}
+.visual-gridsync{background:linear-gradient(135deg, #0f172a, #0369a1 60%, #10b981)}
+.visual-cogniexam{background:linear-gradient(135deg, #1e1b4b, #4338ca 60%, #ec4899)}
+.visual-clad{background:linear-gradient(135deg, #064e3b, #15803d 60%, #0284c7)}
+.project-visual span.tag{
+    font-size:0.74rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    background:rgba(255,255,255,0.18);
+    padding:3px 10px;
+    border-radius:999px;
     margin-bottom:8px;
 }
-.gallery{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
-    gap:20px;
+.project-visual div.title{
+    font-size:1.04rem;
+    line-height:1.3;
 }
-.gallery-item img{
-    width:100%;
-    height:160px;
-    object-fit:cover;
+.project-badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:8px;
+}
+.badge{
+    font-size:0.74rem;
+    font-weight:600;
+    padding:2px 8px;
     border-radius:6px;
-    border:1px solid #e5e7eb;
+    background:rgba(30,58,138,0.1);
+    color:var(--primary);
 }
-.gallery-item p{
-    text-align:center;
-    margin-top:8px;
-    font-size:14px;
+body.dark .badge{
+    background:rgba(59,130,246,0.18);
+}
+.badge.new{
+    background:rgba(217,119,6,0.16);
+    color:var(--gold);
+}
+.project-card h3{
+    margin:0 0 6px;
+    font-size:1.04rem;
+}
+.project-card p{
+    margin:0 0 12px;
+    font-size:0.9rem;
+    color:var(--muted);
+    flex-grow:1;
+}
+.card-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:auto;
 }
 
-/* ===== ADDED (ACHIEVEMENTS ONLY) ===== */
+/* VIDEO GRID */
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+}
+.video-card{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+.video-thumb-wrap{
+    position:relative;
+    display:block;
+    aspect-ratio:16 / 9;
+    background:#0f172a;
+    overflow:hidden;
+}
+.video-thumb-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.3s ease;
+}
+.video-card:hover .video-thumb-wrap img{transform:scale(1.04)}
+.play-badge{
+    position:absolute;
+    inset:auto auto 12px 12px;
+    background:rgba(220,38,38,0.92);
+    color:#ffffff;
+    font-size:0.78rem;
+    font-weight:700;
+    padding:5px 11px;
+    border-radius:999px;
+}
+.video-body{
+    padding:14px 16px 16px;
+    display:flex;
+    flex-direction:column;
+    flex-grow:1;
+}
+.video-body h3{margin:0 0 6px; font-size:1rem}
+.video-body p{margin:0 0 12px; font-size:0.88rem; color:var(--muted); flex-grow:1}
+
+/* LABVIEW / VERIFIED SUITE */
+.suite-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:14px;
+    margin-bottom:18px;
+}
+.suite-item{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px;
+}
+.suite-item strong{
+    display:block;
+    margin-bottom:4px;
+    font-size:0.96rem;
+}
+.suite-item span{
+    font-size:0.86rem;
+    color:var(--muted);
+}
+
+/* GALLERY & ACHIEVEMENTS */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(205px, 1fr));
+    gap:16px;
+    margin-bottom:24px;
+}
+.gallery-item{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+}
+.gallery-item.hidden{display:none}
+.gallery-item p{
+    text-align:center;
+    margin:10px 4px 2px;
+    font-size:0.85rem;
+    font-weight:600;
+    line-height:1.35;
+}
 .scroll-img{
     width:100%;
     height:160px;
-    overflow:auto;
+    overflow:hidden;
     border-radius:6px;
-    border:1px solid #e5e7eb;
+    border:1px solid var(--border);
     cursor:pointer;
+    background:#000000;
 }
 .scroll-img img{
-    max-width:none;
-    max-height:none;
+    width:100%;
+    height:100%;
+    object-fit:cover;
     display:block;
+    transition:transform 0.25s ease;
 }
-.scroll-img::-webkit-scrollbar{
-    width:6px;
-    height:6px;
+.scroll-img:hover img{transform:scale(1.04)}
+.cert-tile{
+    height:160px;
+    border-radius:6px;
+    background:linear-gradient(135deg, #064e3b, #047857 55%, #0284c7);
+    color:#ffffff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:14px;
+    text-decoration:none;
+    font-weight:700;
 }
-.scroll-img::-webkit-scrollbar-thumb{
-    background:#9ca3af;
+.cert-tile small{
+    margin-top:6px;
+    font-weight:500;
+    opacity:0.9;
+}
+
+.ach-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:12px;
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+.ach-list li{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-left:4px solid var(--gold);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:0.9rem;
+}
+
+/* SKILLS & MINI PROJECTS */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:14px;
+}
+.skill-box{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
     border-radius:10px;
+    padding:14px;
 }
+.skill-box h3{
+    margin:0 0 6px;
+    font-size:0.95rem;
+    color:var(--primary);
+}
+.skill-box p{
+    margin:0;
+    font-size:0.88rem;
+    color:var(--muted);
+}
+
+.mini-list{
+    padding-left:20px;
+    margin:0;
+}
+.mini-list li{
+    margin-bottom:8px;
+    font-size:0.92rem;
+}
+
+/* CONTACT & FOOTER */
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:24px;
+    align-items:start;
+}
+input, textarea{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--surface-alt);
+    color:var(--text);
+    font-family:inherit;
+    font-size:0.93rem;
+}
+button[type="submit"]{
+    padding:10px 18px;
+    background:var(--primary);
+    color:#ffffff;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+}
+button[type="submit"]:hover{background:var(--primary-dark)}
+.contact-info p{
+    margin:8px 0;
+    font-size:0.94rem;
+}
+.contact-info a{color:var(--primary); text-decoration:none}
+.contact-info a:hover{text-decoration:underline}
+
+footer{
+    background:var(--nav-bg);
+    color:#e2e8f0;
+    text-align:center;
+    padding:28px 16px;
+}
+footer img{
+    width:104px;
+    margin:6px;
+    border-radius:8px;
+    background:#ffffff;
+    padding:4px;
+}
+
+/* LIGHTBOX */
 #fullscreen{
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,0.9);
+    background:rgba(2,6,23,0.92);
     display:none;
     align-items:center;
     justify-content:center;
+    padding:20px;
     z-index:999;
+    cursor:zoom-out;
 }
 #fullscreen img{
     max-width:95%;
-    max-height:95%;
+    max-height:92vh;
+    border-radius:8px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
 }
-/* ==================================== */
 
 button.toggle{
     position:fixed;
     bottom:20px;
     right:20px;
-    padding:10px 12px;
+    padding:10px 14px;
     border:none;
-    border-radius:50%;
-    background:#1e3a8a;
+    border-radius:999px;
+    background:var(--primary);
     color:#ffffff;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
     cursor:pointer;
-}
-footer{
-    background:#020617;
-    color:#ffffff;
-    text-align:center;
-    padding:20px;
-}
-footer img{
-    width:90px;
-    margin:6px;
-}
-input, textarea{
-    width:100%;
-    max-width:400px;
-    padding:8px;
-}
-button[type="submit"]{
-    padding:8px 14px;
-    background:#1e3a8a;
-    color:#ffffff;
-    border:none;
-    cursor:pointer;
-}
-
-/* Resume Buttons Styling */
-.resume-btn-container {
-    margin-top: 20px;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-.btn-master {
-    background: #ffffff;
-    color: #1e3a8a;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: 0.3s;
-}
-.btn-master:hover {
-    background: #e5e7eb;
-}
-.btn-growth {
-    background: transparent;
-    color: #ffffff;
-    border: 2px solid #ffffff;
-    padding: 8px 20px;
-    border-radius: 5px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: 0.3s;
-}
-.btn-growth:hover {
-    background: #ffffff;
-    color: #1e3a8a;
+    z-index:80;
 }
 </style>
 </head>
@@ -209,186 +771,886 @@ button[type="submit"]{
 <body>
 
 <div id="fullscreen" onclick="closeFull()">
-    <img id="fullImg">
+    <img id="fullImg" alt="Fullscreen Preview">
 </div>
 
-<button class="toggle" onclick="toggleDark()">Toggle</button>
+<button class="toggle" onclick="toggleDark()" aria-label="Toggle Dark Mode">🌓 Theme</button>
 
 <header>
-<img src="profile.jpg" alt="Profile Photo">
-<h1>Vishwanath Karunanithi</h1>
-<p>Electronics and Communication Engineering</p>
-<p>Embedded Systems | VLSI | Industrial Automation | Edge AI</p>
+<div class="hero-inner">
+    <img class="avatar" src="profile.jpg" alt="Vishwanath Karunanithi">
+    <h1>Vishwanath Karunanithi</h1>
+    <p class="subtitle">ECE Undergrad ’27 • Velammal Institute of Technology (CGPA 8.35) • Vice Chair @ IEEE ComSoc • Co-Founder @ SPARK R&amp;D Labs</p>
+    <p class="domain-line">Embedded Systems (STM32 / ESP32) | NI LabVIEW &amp; myRIO (CLAD) | Edge AI &amp; IoT | VLSI &amp; FPGA | PCB &amp; RF Design</p>
 
-<p style="font-weight:bold; margin-top:6px;">
-IIT Research Park Presenter | ₹45,000+ Hackathon & Expo Wins | Paid Edge AI Intern
-</p>
+    <div class="stats-strip">
+        <span class="stat-pill highlight">🏅 NI CLAD Certified (2026–2028)</span>
+        <span class="stat-pill highlight">🏆 ₹45,000+ Hackathon &amp; Expo Wins</span>
+        <span class="stat-pill">🏭 Ex-R&amp;D Intern @ Grupo Antolin</span>
+        <span class="stat-pill">📡 Vice Chair @ IEEE ComSoc</span>
+        <span class="stat-pill">🚀 SIH 2026 &amp; YUKTI Finalist</span>
+        <span class="stat-pill">⚡ IEEE Xtreme 19.0 (Peak #181)</span>
+    </div>
 
-<div class="resume-btn-container">
-    <a href="Resume1.html" target="_blank" class="btn-master">📄 View Master Resume (Current)</a>
-    <a href="resume.html" target="_blank" class="btn-growth">📈 View My Growth (Old Resume)</a>
+    <div class="resume-btn-container">
+        <a href="Vishwanath_Karunanithi_Resume_2027.pdf" target="_blank" class="btn btn-master">📄 View Resume (PDF)</a>
+        <a href="CLAD_CERTIFICATE.pdf" target="_blank" class="btn btn-secondary">🏅 View CLAD Certificate</a>
+    </div>
+
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/vishwanath-karunanithi-087b62308" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <span>•</span>
+        <a href="https://github.com/vishwanathkarunanithi" target="_blank" rel="noopener">GitHub ↗</a>
+        <span>•</span>
+        <a href="https://sparkrdlabs.com" target="_blank" rel="noopener">SPARK R&amp;D Labs ↗</a>
+        <span>•</span>
+        <a href="#videos">Project Demos ↓</a>
+        <span>•</span>
+        <a href="https://drive.google.com/drive/folders/18UWmRR2hi-cOaqW6XLKUTGpLsZTiSS3F?usp=sharing" target="_blank" rel="noopener">Verified Drive Projects ↗</a>
+    </div>
 </div>
-
-<p style="margin-top: 20px;">
-<a href="https://www.linkedin.com/in/vishwanath-karunanithi-087b62308" target="_blank">LinkedIn</a>
-&nbsp;|&nbsp;
-<a href="https://github.com/vishwanathkarunanithi" target="_blank">GitHub</a>
-</p>
 </header>
 
 <nav>
-<a href="#overview">Overview</a>
-<a href="#projects">Major Projects</a>
-<a href="#gallery">Achievements</a>
-<a href="#mini">Mini Projects</a>
-<a href="#contact">Contact</a>
+    <a href="#overview">Overview</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications (16+)</a>
+    <a href="#projects">Projects</a>
+    <a href="#videos">Videos</a>
+    <a href="#labview-suite">LabVIEW Suite</a>
+    <a href="#gallery">Certificates &amp; Gallery</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <button class="nav-theme-btn" onclick="toggleDark()">Light / Dark</button>
 </nav>
 
+<main>
+
 <section id="overview">
-<h2>Overview</h2>
-<p>
-Electronics and Communication Engineering student specializing in Embedded Systems (STM32/ESP32), VLSI Digital Design (SystemVerilog/Xilinx), and Industrial Automation (LabVIEW/myRIO). Proven track record of developing award-winning, commercially recognized projects through rapid prototyping, hackathons, and AI-assisted development (Prompt Engineering). Currently fast-tracking a paid Edge AI SOP Validator project at Grupo Antolin, backed by extensive experience in hardware security, health monitoring, and IoT architectures.
-</p>
+    <h2>Overview &amp; Education</h2>
+    <p>
+        Electronics and Communication Engineering student (CGPA 8.35 up to 6th semester) specializing in Embedded Systems (STM32 Blackpill &amp; Bluepill, ESP32, Arduino Nano), NI myRIO, DAQ &amp; LabVIEW with FPGA (Spartan kit), SystemVerilog RTL design in Xilinx Vivado, and Edge AI. Backed by an industrial Edge AI R&amp;D internship at Grupo Antolin (now SPR Auto Technologies), NI Certified LabVIEW Associate Developer (CLAD) certification, 15+ real-time LabVIEW projects, leadership as Vice Chair of IEEE ComSoc and Co-Founder of SPARK R&amp;D Labs, plus PCB design in KiCad and quantum/RF layout automation in Keysight ADS using QPro scripting.
+    </p>
+    <div class="edu-grid">
+        <div class="edu-card">
+            <h3>B.E. Electronics &amp; Communication Engineering</h3>
+            <p><strong>Velammal Institute of Technology, Chennai</strong> (2023 – Expected 2027)</p>
+            <p>CGPA: <strong>8.35</strong> (up to 6th Semester)</p>
+        </div>
+        <div class="edu-card">
+            <h3>Higher Secondary &amp; Secondary (CBSE)</h3>
+            <p><strong>Cauvery International School, Tiruchirapalli</strong></p>
+            <p>Class XII: <strong>80.60%</strong> • Class X: <strong>81.80%</strong></p>
+        </div>
+    </div>
+</section>
+
+<section id="experience">
+    <h2>Experience &amp; Leadership</h2>
+    <p class="section-sub">Industrial R&amp;D, engineering leadership, LabVIEW automation, embedded firmware, and full-stack internships.</p>
+
+    <div class="timeline">
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="exp-title">SPARK R&amp;D LABS</span>
+                <span class="exp-date">Jun 2026 – Present</span>
+            </div>
+            <div class="exp-role">Co-Founder &amp; Division Lead (Debugging &amp; 3D Design) • <a href="https://sparkrdlabs.com" target="_blank" rel="noopener">sparkrdlabs.com ↗</a></div>
+            <ul>
+                <li>Co-founded a 12-member multi-disciplinary hardware &amp; AI R&amp;D collective (Mission M2027), leading hardware debugging diagnostics, 3D CAD modelling, thermal design, and NI LabVIEW prototyping.</li>
+            </ul>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="exp-title">IEEE Student Branch – Velammal Institute of Technology</span>
+                <span class="exp-date">May 2026 – Present</span>
+            </div>
+            <div class="exp-role">Vice Chair – IEEE Communication Society (IEEE ComSoc)</div>
+            <ul>
+                <li>Coordinated global technical initiatives including the IEEE ComSoc Expert Webinar <em>"Beyond 5G: Intelligent RF and Antenna Engineering"</em> (Sep 2026, Dr. Ahmed Kabeel).</li>
+            </ul>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="exp-title">Grupo Antolin India Pvt. Ltd. (currently SPR Auto Technologies)</span>
+                <span class="exp-date">Feb 2026 – Jun 2026</span>
+            </div>
+            <div class="exp-role">Project / Edge AI Intern (Paid ₹10,000 Stipend • Sriperumbudur • Secured via IIT Research Park)</div>
+            <ul>
+                <li>Built and industrially tested an <strong>Edge AI "Digital Co-Pilot" SOP Validator</strong> (YOLOv8 + Pose Estimation with Dual Verification &amp; IoU filtering) covering 41 manual quality checks on Stage 3 sunvisor assembly.</li>
+                <li>Collaborated with plant engineers on real-time production challenges, industrial testing, and AI-driven compliance automation.</li>
+            </ul>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="exp-title">Aadhyaa Skills Research &amp; Development</span>
+                <span class="exp-date">04 Mar 2026 – 14 Mar 2026</span>
+            </div>
+            <div class="exp-role">LabVIEW Trainee / Intern (Kilambakkam • Hands-On Project-Based Program)</div>
+            <ul>
+                <li>Completed <strong>15 real-time LabVIEW projects</strong> using NI LabVIEW and NI myRIO for industrial/medical prototypes, DAQ, and D.A.R.T. rover telemetry.</li>
+            </ul>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="exp-title">AdroIT Technologies Innovative Solutions &amp; IBM – Naan Mudhalvan</span>
+                <span class="exp-date">Dec 2025 – Feb 2026</span>
+            </div>
+            <div class="exp-role">MERN Stack Intern (Remote)</div>
+            <ul>
+                <li>Developed and delivered a full-featured CRM / Student Management CRUD web application using MongoDB, Express, React, and Node.js with RESTful APIs.</li>
+            </ul>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="exp-title">OneYes InfoTech Solutions</span>
+                <span class="exp-date">Sep 2025 – Oct 2025</span>
+            </div>
+            <div class="exp-role">Embedded Engineer Intern (Earned as 1st Prize at VIT 24-Hour Hackathon)</div>
+            <ul>
+                <li>Developed EEPROM memory handling simulations, GUI validation, and data persistence mechanisms for microcontroller applications.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="certifications">
+    <h2>Licenses, Certifications &amp; Verified Badges</h2>
+    <p class="section-sub">Official National Instruments (CLAD &amp; Credly), IBM SkillsBuild, NPTEL, NIELIT (MeitY), IIRS-ISRO, and MoE Innovation Cell credentials.</p>
+
+    <div class="cred-card">
+        <div>
+            <span class="cred-badge">Flagship Certification</span>
+            <h3>NI Certified LabVIEW Associate Developer (CLAD) — National Instruments / Emerson</h3>
+            <p class="cred-meta">Serial Number: <strong>CERT-2ciywb7koz</strong> • Issued: September 14, 2026 • Valid through: September 13, 2028</p>
+        </div>
+        <div class="card-actions">
+            <a href="CLAD_CERTIFICATE.pdf" target="_blank" class="btn-outline-primary">📄 Open CLAD Certificate (PDF)</a>
+            <a href="https://drive.google.com/drive/folders/1rogc9KLFgoTNgS6scGKw76F3j8wJ2U84?usp=sharing" target="_blank" rel="noopener" class="btn-outline-primary">📁 CLAD &amp; Aadhyaa Folder ↗</a>
+        </div>
+    </div>
+
+    <div class="cert-grid">
+        <div class="cert-box">
+            <span class="cert-issuer">NI (National Instruments)</span>
+            <strong>LabVIEW Programming Fundamentals</strong>
+            <span class="cert-date">Issued Sep 2026 • Valid to Sep 2036</span>
+            <a href="https://www.credly.com/badges/7520f402-f697-4435-a141-4c48aeba03f6/linked_in_profile" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">NI (National Instruments)</span>
+            <strong>LabVIEW Sequential Programming</strong>
+            <span class="cert-date">Issued Sep 2026</span>
+            <a href="https://www.credly.com/badges/944fc9fb-ea5d-47b1-966c-36c7024249d0/linked_in_profile" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">NI (National Instruments)</span>
+            <strong>LabVIEW Troubleshooting Code</strong>
+            <span class="cert-date">Issued Sep 2026</span>
+            <a href="https://www.credly.com/badges/acb8a87f-f7be-4b4d-bc62-1bf6c92feffc/linked_in_profile" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">IBM SkillsBuild</span>
+            <strong>Artificial Intelligence Fundamentals</strong>
+            <span class="cert-date">Issued Dec 2025</span>
+            <a href="https://www.credly.com/badges/097fd678-276b-4ef2-b97a-0d15c2ad9524/linked_in_profile" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">IBM SkillsBuild</span>
+            <strong>Customer Engagement: Problem Solving &amp; Process Controls</strong>
+            <span class="cert-date">Issued Dec 2025</span>
+            <a href="https://www.credly.com/badges/0ca66c5f-a029-4ef7-8805-0b0a33dd4f2c/linked_in_profile" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">IBM SkillsBuild</span>
+            <strong>Customer Engagement: Communication &amp; Personality Dynamics</strong>
+            <span class="cert-date">Issued Dec 2025</span>
+            <a href="https://www.credly.com/badges/55221054-85eb-4c92-98cd-11b0c222d552/linked_in_profile" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">NIELIT Calicut (MeitY C2S)</span>
+            <strong>Embedded for Beginners</strong>
+            <span class="cert-date">Jul 10–14, 2025 • Cert No: OLC 36731</span>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7355227276520706048/" target="_blank" rel="noopener">View LinkedIn PDF Post ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">IIRS (ISRO)</span>
+            <strong>Remote Sensing of Soils: Mapping, Classification &amp; Evaluation</strong>
+            <span class="cert-date">Mar 3–7, 2025</span>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7332079490161881089/" target="_blank" rel="noopener">View LinkedIn PDF Post ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">NPTEL</span>
+            <strong>Introduction to Industry 4.0 and Industrial IoT (IIoT)</strong>
+            <span class="cert-date">NPTEL Certified</span>
+            <a href="https://www.linkedin.com/in/vishwanath-karunanithi-087b62308/details/certifications/" target="_blank" rel="noopener">View on LinkedIn ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">NPTEL</span>
+            <strong>Computer Networks and Internet Protocol</strong>
+            <span class="cert-date">NPTEL Certified</span>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7329395350841020416/" target="_blank" rel="noopener">View LinkedIn PDF Post ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">NPTEL &amp; Infosys Springboard</span>
+            <strong>Fundamentals of Digital Marketing &amp; Arduino React Course</strong>
+            <span class="cert-date">Jul 2025</span>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7348752025104338945/" target="_blank" rel="noopener">View Arduino React Post ↗</a>
+        </div>
+
+        <div class="cert-box">
+            <span class="cert-issuer">MoE Innovation Cell &amp; Technical Training</span>
+            <strong>IIC Regional Meet YUKTI 2025, MATLAB, DAQ &amp; LabVIEW VAC (5-Day) &amp; VI Solutions</strong>
+            <span class="cert-date">2025 – 2026</span>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7329393218817613824/" target="_blank" rel="noopener">View MATLAB Cert Post ↗</a>
+        </div>
+    </div>
 </section>
 
 <section id="projects">
-<h2>Major Projects</h2>
-<div class="projects">
+    <h2>Major Projects</h2>
+    <p class="section-sub">Flagship embedded, Edge AI, FPGA/LabVIEW, rover telemetry, and quantum/RF automation systems.</p>
 
-<div class="project-card">
-<img src="proj_piracy.jpg">
-<b>Piracy Prevention and Detection (₹14,500+ Wins)</b>
-<p>Dual-layer system using IR integration and software-based steganography detection. Presented at IIT Research Park.</p>
-</div>
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects (14)</button>
+        <button class="filter-btn" onclick="filterProjects('ai-embedded', this)">Edge AI &amp; Embedded</button>
+        <button class="filter-btn" onclick="filterProjects('fpga-rf', this)">FPGA / LabVIEW / Quantum</button>
+        <button class="filter-btn" onclick="filterProjects('iot-security', this)">IoT &amp; Security</button>
+        <button class="filter-btn" onclick="filterProjects('software-ai', this)">AI Agents &amp; Platforms</button>
+    </div>
 
-<div class="project-card">
-<img src="proj_health.jpg">
-<b>Bio-Guardian: Non-Invasive Health Monitoring</b>
-<p>Award-winning (Veltech 1st Prize) non-invasive system for tracking vital health parameters.</p>
-</div>
+    <div class="projects">
 
-<div class="project-card">
-<img src="proj_energy_1.jpg">
-<b>Smart Anti-Theft PDS & Energy Meter</b>
-<p>Embedded IoT-based systems for real-time monitoring and theft prevention utilizing STM32 logic.</p>
-</div>
+        <div class="project-card" data-cat="fpga-rf ai-embedded">
+            <div class="project-visual visual-edgeanc">
+                <span class="tag">SIH 2026 • Level 1 &amp; 2 Cleared • SIH26052</span>
+                <div class="title">EdgeANC: AI-Enabled Adaptive Noise Cancellation</div>
+            </div>
+            <div class="project-badges">
+                <span class="badge new">New</span>
+                <span class="badge">Zynq SoC / NI myRIO</span>
+                <span class="badge">INT8 DPCRN + FPGA</span>
+            </div>
+            <h3>EdgeANC — "Clear Commands in the Chaos"</h3>
+            <p>Hybrid tactical acoustic system partitioning deterministic FPGA fabric (sub-100 µs blast gating tripwire) and an on-chip INT8 DPCRN neural speech engine on ARM. Real-time STA/LTA prototype built in LabVIEW &amp; NI myRIO targeting Trenz ZynqBerry.</p>
+            <div class="card-actions">
+                <a href="https://youtu.be/P48bWKfpFDs" target="_blank" rel="noopener" class="btn-outline-primary">▶ Watch SIH Pitch &amp; Demo</a>
+            </div>
+        </div>
 
-<div class="project-card">
-<img src="proj_shm.jpg">
-<b>Structural Health Monitoring (AI-Assisted)</b>
-<p>Software-based monitoring system rapidly developed utilizing advanced Prompt Engineering.</p>
-</div>
+        <div class="project-card" data-cat="fpga-rf">
+            <div class="project-visual visual-quantum">
+                <span class="tag">QUANT-A-THON '26 • RIT, IBM &amp; NQM</span>
+                <div class="title">Q-NEXUS AI &amp; Transmon Qubit Chip Automation</div>
+            </div>
+            <div class="project-badges">
+                <span class="badge new">New</span>
+                <span class="badge">Keysight ADS (QPro)</span>
+                <span class="badge">Quantum Chip AI</span>
+            </div>
+            <h3>Q-NEXUS AI: Autonomous Quantum Chip Design</h3>
+            <p>Autonomous AI platform designing superconducting transmon qubit cells (presented at RIT QUANT-A-THON '26 with IBM &amp; National Quantum Mission), backed by Keysight ADS QPro layout automation.</p>
+        </div>
 
-<div class="project-card">
-<img src="proj_exam_1.jpg">
-<b>Exam Hall Allocation System (Embedded)</b>
-<p>Microcontroller-based automated seat allocation system for educational institutions.</p>
-</div>
+        <div class="project-card" data-cat="ai-embedded">
+            <div class="project-visual visual-sop">
+                <span class="tag">Industrial Deployment • Grupo Antolin</span>
+                <div class="title">Edge AI "Digital Co-Pilot" SOP Validator</div>
+            </div>
+            <div class="project-badges">
+                <span class="badge new">New</span>
+                <span class="badge">YOLOv8 + Pose</span>
+                <span class="badge">41 Quality Checks</span>
+            </div>
+            <h3>Edge AI SOP Validator (Manufacturing)</h3>
+            <p>Industrially tested Digital Co-Pilot for Stage 3 sunvisor assembly (41 manual quality checks), tracking hand movements with YOLOv8 + Pose Estimation, Dual Verification logic, and IoU filtering.</p>
+        </div>
 
-<div class="project-card">
-<img src="project2.jpg">
-<b>Face Detection Using Artificial Intelligence</b>
-<p>AI-powered computer vision system for real-time face detection and recognition.</p>
-</div>
+        <div class="project-card" data-cat="fpga-rf iot-security">
+            <div class="project-visual visual-dart">
+                <span class="tag">Aadhyaa Skills • Mar 2026 – Present</span>
+                <div class="title">D.A.R.T.: Distributed Acquisition &amp; Rover Telemetry</div>
+            </div>
+            <div class="project-badges">
+                <span class="badge new">New</span>
+                <span class="badge">NI LabVIEW</span>
+                <span class="badge">I2C Telemetry</span>
+            </div>
+            <h3>D.A.R.T. Clinical Triage Rover</h3>
+            <p>Compact teleoperated rover payload engineered for remote clinical triage and real-time I2C vital sensor scanning integrated with NI LabVIEW telemetry dashboards.</p>
+        </div>
 
-</div>
+        <div class="project-card" data-cat="iot-security">
+            <img src="proj_piracy.jpg" alt="Piracy Prevention and Detection">
+            <div class="project-badges">
+                <span class="badge">₹14,500+ Wins</span>
+                <span class="badge">IIT Research Park</span>
+            </div>
+            <h3>Piracy Prevention and Detection</h3>
+            <p>Three-layer anti-camcorder piracy hardware (IR-LED integration), YOLO on Raspberry Pi, and Spread Spectrum Steganography forensic tracing. Won ₹4,000 at TECHSTROM, 1st Place at Kalasalingam &amp; DEXTERO '26.</p>
+            <div class="card-actions">
+                <a href="https://youtu.be/U_P9vYv17YE" target="_blank" rel="noopener" class="btn-outline-primary">▶ Watch Demo</a>
+                <a href="https://github.com/vishwanathkarunanithi/PROJECTS" target="_blank" rel="noopener" class="btn-outline-primary">GitHub ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-cat="iot-security ai-embedded">
+            <img src="proj_smart_pds.jpg" alt="Smart-PDS Automated Public Distribution System Hardware">
+            <div class="project-badges">
+                <span class="badge">YUKTI NIR (MIC &amp; AICTE)</span>
+                <span class="badge">STM32F401CC Black Pill</span>
+            </div>
+            <h3>Smart-PDS: Automated Public Distribution System</h3>
+            <p>Tamper-proof automated ration dispensing station powered by STM32 Black Pill, R307S Fingerprint + MFRC522 RFID 2FA, HX711 load cell, NEMA 17 stepper + A4988 valve, dual I2C LCDs, ESP-01 local web dashboard, and AIML anomaly detection.</p>
+            <div class="card-actions">
+                <a href="https://youtu.be/zctBL4VbXoU" target="_blank" rel="noopener" class="btn-outline-primary">▶ Watch Smart-PDS Demo</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-cat="iot-security ai-embedded">
+            <img src="proj_energy_1.jpg" alt="AIoT Energy Sentinel Smart Energy Meter Hardware">
+            <div class="project-badges">
+                <span class="badge">VIT 24-Hr Hackathon</span>
+                <span class="badge">HARITA URJANEYAM '26</span>
+            </div>
+            <h3>AIoT Energy Sentinel: Grid Fault &amp; Theft Monitor</h3>
+            <p>ESP32-based real-time power flow monitoring system with current/voltage sensing, line-break and electricity theft detection, relay auto-cutoff, 16×2 LCD telemetry, and ThingSpeak cloud logging.</p>
+        </div>
+
+        <div class="project-card" data-cat="software-ai iot-security">
+            <div class="project-visual visual-gridsync">
+                <span class="tag">React • Three.js • Express • Leaflet</span>
+                <div class="title">GridSync: Decentralized Grid Reliability Platform</div>
+            </div>
+            <div class="project-badges">
+                <span class="badge new">GitHub</span>
+                <span class="badge">3D Microgrid</span>
+                <span class="badge">P2P Trading</span>
+            </div>
+            <h3>GridSync: Microgrid &amp; DISCOM Simulator</h3>
+            <p>Full-stack decentralized grid reliability platform with Three.js 3D microgrid topology, Leaflet map, P2P energy trading ledger (CSV export), Storage Array SOC/AI control, Island Mode, and AI forecasting.</p>
+            <div class="card-actions">
+                <a href="https://github.com/vishwanathkarunanithi/Grid-Reliability" target="_blank" rel="noopener" class="btn-outline-primary">GitHub Repo ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-cat="software-ai ai-embedded">
+            <div class="project-visual visual-cogniexam">
+                <span class="tag">FastAPI • React • Gemini Multi-Agent</span>
+                <div class="title">CogniExam: AI Exam &amp; Bloom's Assessment Agent</div>
+            </div>
+            <div class="project-badges">
+                <span class="badge new">GitHub</span>
+                <span class="badge">6-Phase Orchestrator</span>
+                <span class="badge">100% Benchmark Pass</span>
+            </div>
+            <h3>CogniExam: Smart Examination Design Agent</h3>
+            <p>Dockerized 6-phase multi-agent orchestrator (FastAPI + React + Gemini) featuring PDF parsing, Bloom's L1–L6 classification, rubric synthesis, deterministic self-repair, OBE auditing, and ReportLab PDF export.</p>
+            <div class="card-actions">
+                <a href="https://github.com/vishwanathkarunanithi/cogniexam-agent" target="_blank" rel="noopener" class="btn-outline-primary">GitHub Repo ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-cat="software-ai fpga-rf">
+            <div class="project-visual visual-clad">
+                <span class="tag">SPARK R&amp;D Labs • NI CLAD Prep</span>
+                <div class="title">CLAD Trainer: NI CLAD Assessment Platform</div>
+            </div>
+            <div class="project-badges">
+                <span class="badge new">GitHub</span>
+                <span class="badge">LabVIEW Mock Tests</span>
+                <span class="badge">SPARK Featured</span>
+            </div>
+            <h3>CLAD Trainer: NI Assessment Platform</h3>
+            <p>Industry-specific NI CLAD preparation and mock testing platform built with JavaScript, Python, HTML, and CSS, featured in the SPARK R&amp;D Labs project showcase.</p>
+            <div class="card-actions">
+                <a href="https://github.com/vishwanathkarunanithi/Clad-Trainer" target="_blank" rel="noopener" class="btn-outline-primary">GitHub Repo ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-cat="iot-security">
+            <img src="proj_health.jpg" alt="Bio-Guardian Health Monitoring">
+            <div class="project-badges">
+                <span class="badge">YUKTI Finalist</span>
+                <span class="badge">Techstrom 1st Prize</span>
+            </div>
+            <h3>Bio-Guardian: Post-Accident Assessment</h3>
+            <p>ESP32-based non-invasive biopotential &amp; vital monitor (ECG, EEG, EMG, EOG, SpO₂, BP) streaming to cloud dashboard. Shortlisted for YUKTI 2025 Finals &amp; won 1st Prize at Techstrom '26.</p>
+        </div>
+
+        <div class="project-card" data-cat="ai-embedded">
+            <img src="proj_shm.jpg" alt="Structural Health Monitoring">
+            <div class="project-badges">
+                <span class="badge">AI-Assisted</span>
+                <span class="badge">Subband Video Seg.</span>
+            </div>
+            <h3>Structural Health &amp; Video Segmentation</h3>
+            <p>AI-assisted structural health monitoring tool alongside Final Year R&amp;D on <em>Subband Filters for Autonomous Multi-Object Video Segmentation</em>.</p>
+        </div>
+
+        <div class="project-card" data-cat="iot-security">
+            <img src="proj_exam_1.jpg" alt="Exam Hall Allocation System">
+            <div class="project-badges">
+                <span class="badge">Embedded</span>
+                <span class="badge">Microcontroller</span>
+            </div>
+            <h3>Exam Hall Allocation System</h3>
+            <p>Microcontroller-based automated seat allocation and management system designed for educational institutions.</p>
+        </div>
+
+        <div class="project-card" data-cat="ai-embedded">
+            <img src="project2.jpg" alt="Face Detection Using AI">
+            <div class="project-badges">
+                <span class="badge">Computer Vision</span>
+                <span class="badge">Python / OpenCV</span>
+            </div>
+            <h3>Face Detection Using Artificial Intelligence</h3>
+            <p>Real-time AI computer vision pipeline for automated face detection and recognition.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="videos">
+    <h2>Project Video Demonstrations</h2>
+    <p class="section-sub">Live hardware prototype demonstrations, SIH 2026 pitch, and YUKTI National Innovation Repository submissions.</p>
+
+    <div class="video-grid">
+        <div class="video-card">
+            <a class="video-thumb-wrap" href="https://youtu.be/P48bWKfpFDs" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/P48bWKfpFDs/hqdefault.jpg" alt="EdgeANC SIH 2026 Demo">
+                <span class="play-badge">▶ Watch on YouTube</span>
+            </a>
+            <div class="video-body">
+                <h3>EdgeANC: AI-Enabled Adaptive Noise Cancellation</h3>
+                <p>SIH 2026 (SIH26052) by Team Spark — LabVIEW STA/LTA detection + NI myRIO &amp; Zynq SoC hybrid FPGA/INT8 DPCRN architecture.</p>
+                <a href="https://youtu.be/P48bWKfpFDs" target="_blank" rel="noopener" class="btn-outline-primary">Open Video ↗</a>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <a class="video-thumb-wrap" href="https://youtu.be/zctBL4VbXoU" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/zctBL4VbXoU/hqdefault.jpg" alt="Automated Smart PDS STM32 Demo">
+                <span class="play-badge">▶ Watch on YouTube</span>
+            </a>
+            <div class="video-body">
+                <h3>Automated Smart-PDS Using STM32</h3>
+                <p>YUKTI NIR (MIC &amp; AICTE) demo — RFID + Fingerprint auth, HX711 load-cell closed-loop valve dispensing, and ESP-01 Wi-Fi cloud sync.</p>
+                <a href="https://youtu.be/zctBL4VbXoU" target="_blank" rel="noopener" class="btn-outline-primary">Open Video ↗</a>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <a class="video-thumb-wrap" href="https://youtu.be/8XEy_Qq5cHg" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/8XEy_Qq5cHg/hqdefault.jpg" alt="YUKTI Innovation Challenge Demo">
+                <span class="play-badge">▶ Watch on YouTube</span>
+            </a>
+            <div class="video-body">
+                <h3>YUKTI Innovation Challenge Prototype</h3>
+                <p>Official prototype presentation and demonstration submitted for the YUKTI Innovation Challenge.</p>
+                <a href="https://youtu.be/8XEy_Qq5cHg" target="_blank" rel="noopener" class="btn-outline-primary">Open Video ↗</a>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <a class="video-thumb-wrap" href="https://youtu.be/U_P9vYv17YE" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/U_P9vYv17YE/hqdefault.jpg" alt="Project IR Piracy Prevention Demo">
+                <span class="play-badge">▶ Watch on YouTube</span>
+            </a>
+            <div class="video-body">
+                <h3>Project IR — Piracy Prevention Prototype</h3>
+                <p>Hardware IR integration demonstration for cinema &amp; digital anti-piracy protection.</p>
+                <a href="https://youtu.be/U_P9vYv17YE" target="_blank" rel="noopener" class="btn-outline-primary">Open Video ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="labview-suite">
+    <h2>Final Verified LabVIEW, DAQ &amp; Hardware Suite</h2>
+    <p class="section-sub">Verified LabVIEW 2019 (32-bit), NI myRIO-1900, NI myDAQ, ESP32 Firebase, KiCad PCB, and SCADA projects.</p>
+
+    <div class="suite-grid">
+        <div class="suite-item">
+            <strong>Sepsis Monitoring System</strong>
+            <span>LabVIEW clinical prototyping project (<code>Sepsis final.lvproj</code>) + web dashboard (<a href="https://github.com/vishwanathkarunanithi/S.E.P.S.I.S" target="_blank" rel="noopener">GitHub ↗</a>).</span>
+        </div>
+        <div class="suite-item">
+            <strong>Smart Irrigation + Web Bridge</strong>
+            <span><code>smrtirrigation.lvproj</code> with <code>TCP_comm.vi</code>, <code>SharedData.vi</code>, Node.js <code>bridge.js</code> &amp; live <code>simulator.html</code>.</span>
+        </div>
+        <div class="suite-item">
+            <strong>Sentinel Project</strong>
+            <span>Multi-module LabVIEW &amp; Node.js monitoring bridge (<code>bridge.js</code> + interactive <code>simulator.html</code>).</span>
+        </div>
+        <div class="suite-item">
+            <strong>LabVIEW DSP Audio Equalizer</strong>
+            <span>Real-time digital signal processing audio equalizer in LabVIEW tested against <code>test_equalizer_audio.wav</code>.</span>
+        </div>
+        <div class="suite-item">
+            <strong>LabVIEW Mastery 2026 &amp; Workshop</strong>
+            <span>15+ real-time projects: Single-CI Pin Ultrasonic on myDAQ, Automated Test System, State Machine Monitor, ESP32 Firebase &amp; myRIO MXP A.</span>
+        </div>
+        <div class="suite-item">
+            <strong>KiCad PCB, FUXA SCADA &amp; Lab Bench</strong>
+            <span>Custom KiCad PCB layout, industrial SCADA using FUXA, CNC milling exposure, and XY-mode oscilloscope Lissajous characterization.</span>
+        </div>
+    </div>
+
+    <div class="card-actions">
+        <a href="https://drive.google.com/drive/folders/18UWmRR2hi-cOaqW6XLKUTGpLsZTiSS3F?usp=sharing" target="_blank" rel="noopener" class="btn-outline-primary">📁 Browse Final Verified Projects on Google Drive ↗</a>
+    </div>
 </section>
 
 <section id="gallery">
-<h2>Achievements, Internships & Industry Exposure</h2>
-<div class="gallery">
+    <h2>Certificates, Hackathons &amp; Visual Gallery</h2>
+    <p class="section-sub">Click any certificate or award photo to view fullscreen. Combines all existing gallery photos with verified certificates from LinkedIn and Drive.</p>
 
-<div class="gallery-item">
-<div class="scroll-img" onclick="openFull(this)">
-<img src="ach_1.jpg">
-</div>
-<p>Finalist – YUKTI Innovation Challenge 2025</p>
-</div>
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">All (25)</button>
+        <button class="filter-btn" onclick="filterGallery('certs', this)">Certificates &amp; Internships</button>
+        <button class="filter-btn" onclick="filterGallery('awards', this)">Hackathons &amp; Symposium Wins</button>
+        <button class="filter-btn" onclick="filterGallery('events', this)">Leadership, Expos &amp; IVs</button>
+    </div>
 
-<div class="gallery-item">
-<div class="scroll-img" onclick="openFull(this)">
-<img src="ach_2.jpg">
-</div>
-<p>First Prize – Inter College Project Expo</p>
-</div>
+    <div class="gallery">
+        <div class="gallery-item" data-gcat="certs">
+            <a class="cert-tile" href="CLAD_CERTIFICATE.pdf" target="_blank">
+                <span>🏅 NI CLAD Certified</span>
+                <small>CERT-2ciywb7koz • 2026–2028<br>Click to View Official PDF</small>
+            </a>
+            <p>NI Certified LabVIEW Associate Developer</p>
+        </div>
 
-<div class="gallery-item">
-<div class="scroll-img" onclick="openFull(this)">
-<img src="intern_1.jpg">
-</div>
-<p>Winner – 24 Hour Hackathon at VIT (Direct Intern Offer)</p>
-</div>
+        <div class="gallery-item" data-gcat="certs">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_clad_post.jpg" alt="NI CLAD LinkedIn Post">
+            </div>
+            <p>Official NI CLAD Achievement Post</p>
+        </div>
 
-<div class="gallery-item">
-<div class="scroll-img" onclick="openFull(this)">
-<img src="intern_2.jpg">
-</div>
-<p>Internships – Grupo Antolin, IBM, Aadhya Skills & One Yes Info Tech</p>
-</div>
+        <div class="gallery-item" data-gcat="certs">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="intern_aadhya.jpg" alt="Aadhyaa Skills Internship Certificate">
+            </div>
+            <p>Aadhyaa Skills R&amp;D Internship (Mar 2026 • 15 LabVIEW Projects)</p>
+        </div>
 
-<div class="gallery-item">
-<div class="scroll-img" onclick="openFull(this)">
-<img src="iv_1.jpg">
-</div>
-<p>Industrial Recognition – IIT Research Park Presenter</p>
-</div>
+        <div class="gallery-item" data-gcat="certs">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_oneyes_drive.jpg" alt="OneYes InfoTech Embedded Internship Certificate">
+            </div>
+            <p>OneYes InfoTech Embedded Systems Internship</p>
+        </div>
 
-<div class="gallery-item">
-<div class="scroll-img" onclick="openFull(this)">
-<img src="iv_2.jpg">
-</div>
-<p>Multiple 1st Prizes – AMS, Veltech, RMD & Techstorm Expos</p>
-</div>
+        <div class="gallery-item" data-gcat="certs">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_eeprom_gui.jpg" alt="EEPROM Memory Handling Certificate">
+            </div>
+            <p>EEPROM Memory Handling GUI Simulation (OneYes / Thozhil)</p>
+        </div>
 
-</div>
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_yukti_final.jpg" alt="YUKTI 2025 Finalist">
+            </div>
+            <p>YUKTI Innovation Challenge 2025 – Final Round Shortlist</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_sih_l2.jpg" alt="SIH 2026 Level 2 Cleared">
+            </div>
+            <p>SIH 2026 Internal Hackathon – Level 2 Cleared (EdgeANC)</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_tnskill.jpg" alt="TN Skills Electronics Level 2">
+            </div>
+            <p>TN Skills Electronics – Cleared Level 1 (MIT Chennai Level 2)</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_ieeextreme.jpg" alt="IEEE Xtreme 19.0">
+            </div>
+            <p>IEEE Xtreme 19.0 (Peak #181) &amp; SPARK R&amp;D Labs</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_kare_1st.jpg" alt="Kalasalingam 24-Hour Hackathon 1st Place">
+            </div>
+            <p>1st Place – Kalasalingam Academy 24-Hour Hackathon</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_sparkithon.jpg" alt="Sparkithon 1st Prize">
+            </div>
+            <p>1st Prize – Sparkithon (₹4,000) @ Euphoria, KARE</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_techstrom.jpg" alt="Techstrom 26 Wins">
+            </div>
+            <p>Techstrom '26 – 1st Prize Bio-Guardian &amp; 2nd Prize Ad-Zap (₹2,500)</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_dextero_1st.jpg" alt="DEXTERO 26 1st Prize">
+            </div>
+            <p>1st Prize (₹1,000) – DEXTERO '26 @ R.M.D. Engineering College</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_edveon_squad.jpg" alt="Edveon Debogit & ₹33,000 Squad Wins">
+            </div>
+            <p>₹33,000 Squad Wins &amp; Top Performer @ Edveon Debogit</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="events">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_catalyst_iitrp.jpg" alt="The Catalyst 2026 IIT Madras Research Park">
+            </div>
+            <p>Pitching @ The Catalyst 2026 – IIT Madras Research Park</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="events">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_vadiva.jpg" alt="Vadiva Grand Tech Fest">
+            </div>
+            <p>Vadiva Grand Tech Fest (TVIS) – 3-Day Bio-Guardian Expo</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="certs">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_cit_paper.jpg" alt="Chennai Institute of Technology Paper Presentation">
+            </div>
+            <p>1st Paper Presentation Certificate – Chennai Institute of Technology</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="certs">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_nemonex.jpg" alt="Nemonex Arduino UNO Workshop">
+            </div>
+            <p>Arduino UNO Workshop – Nemonex Technologies</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="events">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="certs/cert_ieee_comsoc.jpg" alt="IEEE ComSoc Global Expert Webinar">
+            </div>
+            <p>IEEE ComSoc Global Expert Webinar – Beyond 5G RF &amp; Antennas</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="ach_1.jpg" alt="YUKTI Innovation Challenge 2025">
+            </div>
+            <p>Finalist – YUKTI Innovation Challenge 2025</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="ach_2.jpg" alt="First Prize Inter College Project Expo">
+            </div>
+            <p>First Prize – Inter College Project Expo</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="intern_1.jpg" alt="VIT 24-Hour Hackathon Winner">
+            </div>
+            <p>Winner – 24-Hour Hackathon at VIT (Direct Intern Offer)</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="certs">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="intern_2.jpg" alt="Internships Showcase">
+            </div>
+            <p>Internships – Grupo Antolin, IBM, Aadhya Skills &amp; One Yes</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="events">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="iv_1.jpg" alt="IIT Research Park Presenter">
+            </div>
+            <p>Industrial Recognition – IIT Research Park Presenter</p>
+        </div>
+
+        <div class="gallery-item" data-gcat="awards">
+            <div class="scroll-img" onclick="openFull(this)">
+                <img src="iv_2.jpg" alt="Multiple 1st Prizes">
+            </div>
+            <p>Multiple 1st Prizes – AMS, Veltech, RMD &amp; Techstorm Expos</p>
+        </div>
+    </div>
+
+    <ul class="ach-list">
+        <li><strong>NI CLAD &amp; LabVIEW Micro-Badges (Sep 2026):</strong> Certified LabVIEW Associate Developer (<code>CERT-2ciywb7koz</code>) + 3 verified Credly LabVIEW programming &amp; troubleshooting badges.</li>
+        <li><strong>Team Winner (₹33,500 Cash Prize):</strong> Top overall prize in a 13-member multi-domain team at Kalasalingam University + 1st Place in 24-Hour Hackathon &amp; ₹4,000 Sparkithon win.</li>
+        <li><strong>IEEE Xtreme 19.0 &amp; ComSoc Leadership:</strong> Peaked at <strong>#181</strong> (~700th overall) in first IEEE Xtreme 24-hour coding sprint; serving as Vice Chair, IEEE ComSoc.</li>
+        <li><strong>SIH 2026 &amp; QUANT-A-THON '26:</strong> Cleared SIH 2026 Level 1 &amp; Level 2 with <em>EdgeANC</em> (SIH26052); presented <em>Q-NEXUS AI</em> at RIT / IBM / National Quantum Mission QUANT-A-THON '26.</li>
+        <li><strong>IIT Research Park Presenter (The Catalyst 2026):</strong> Pitched Bio-Guardian &amp; Piracy Prevention to a 15-member jury, leading to a paid Edge AI internship at Grupo Antolin.</li>
+        <li><strong>VIT 24-Hour Hackathon &amp; Harita Urjaneyam 2026:</strong> 1st Prize at VIT-Vellore (direct internship offer from OneYes / Thozhil) + National Sustainability Hackathon at Sir MVIT Bengaluru.</li>
+        <li><strong>YUKTI Challenge 2025 &amp; TN Skills:</strong> Shortlisted for YUKTI 2025 Finals (Bio-Guardian), YUKTI NIR Smart-PDS contributor, and cleared TN Skills Electronics Level 1 (Level 2 @ MIT Chennai).</li>
+        <li><strong>Symposium &amp; Expo Wins:</strong> 1st Prize Project Expo &amp; 2nd Prize Ad-Zap (₹2,500) @ Techstrom '26; 1st Prize (₹1,000) @ DEXTERO '26 R.M.D.; ₹4,000 @ TECHSTROM; 3 First Prizes @ AMS; Top Performer @ Edveon Debogit.</li>
+        <li><strong>Workshops, Events &amp; IVs:</strong> ProtoSpark 2026 Student Coordinator; Naan Mudhalvan Phases 1–5; industrial visits to Grupo Antolin, IIT Madras Comm Lab &amp; RETECH; CIT Paper Presentation; Vadiva Tech Fest 3-day expo.</li>
+    </ul>
 </section>
 
-<section id="mini">
-<h2>Mini Projects & Technical Activities</h2>
-<ul>
-<li><strong>HVAC Controller:</strong> Designed utilizing STM32 Bluepill for precise environmental regulation.</li>
-<li><strong>Alcohol Detection System:</strong> Peer-consulted build using MQ-series gas sensors and Arduino Nano.</li>
-<li><strong>VLSI Digital Design:</strong> SystemVerilog fundamentals (Naan Mudhalvan) & RTL Simulations (Synopsys/Xilinx).</li>
-<li><strong>Digital Twin & Offline AI:</strong> Developed an offline heart monitoring AI and local coding assistant.</li>
-<li><strong>IoT & Robotics:</strong> Otto Blockly Robot with Mobile Customization, Alexa/Sinric Pro Home Automation.</li>
-<li><strong>Industrial Computing:</strong> Completed extensive LabVIEW exercises and integrated Hugging Face AI models.</li>
-</ul>
+<section id="skills">
+    <h2>Technical Skills &amp; Mini Projects</h2>
+    <p class="section-sub">Multi-disciplinary engineering stack and rapid-prototyping mini projects.</p>
+
+    <div class="skills-grid">
+        <div class="skill-box">
+            <h3>Embedded &amp; Hardware</h3>
+            <p>STM32 (Blackpill, Bluepill), ESP32, Arduino Nano/UNO, NI myRIO, Sensors &amp; Actuators, HX711, RFID, Biometrics, Oscilloscope XY</p>
+        </div>
+        <div class="skill-box">
+            <h3>LabVIEW, DAQ &amp; FPGA</h3>
+            <p>NI LabVIEW (CLAD + 3 Credly Badges), LabVIEW FPGA (Spartan kit), NI myDAQ, FUXA SCADA, Modbus, SystemVerilog RTL, Xilinx Vivado, Cadence, Synopsys</p>
+        </div>
+        <div class="skill-box">
+            <h3>PCB, RF &amp; Quantum Design</h3>
+            <p>KiCad PCB Design, Keysight ADS (QPro scripting for Transmon Qubit Chip automation), 3D CAD &amp; Thermal Design</p>
+        </div>
+        <div class="skill-box">
+            <h3>Programming, AI &amp; Web</h3>
+            <p>C, Embedded C, Python, Java, SystemVerilog, Edge AI (YOLOv8, DPCRN), Digital Twin, Hugging Face, MATLAB, MERN Stack</p>
+        </div>
+        <div class="skill-box">
+            <h3>Communication Protocols</h3>
+            <p>UART, SPI, I2C, CAN, Modbus, MQTT, HTTP, Bluetooth Low Energy (BLE), Wi-Fi, ThingSpeak, Firebase Realtime DB</p>
+        </div>
+        <div class="skill-box">
+            <h3>Leadership &amp; Languages</h3>
+            <p>IEEE ComSoc Vice Chair, SPARK R&amp;D Co-Founder, Event Coordination • English (Professional), Tamil (Native), Hindi (Reading)</p>
+        </div>
+    </div>
+
+    <h3 style="margin:24px 0 10px; color:var(--primary)">Mini Projects &amp; Technical Activities</h3>
+    <ul class="mini-list">
+        <li><strong>HVAC Controller (STM32 Bluepill):</strong> Designed for precise environmental temperature/airflow regulation.</li>
+        <li><strong>EMI/EMC Hardware Monitoring (STM32):</strong> Hardware monitoring and interference testing utilities on STM32.</li>
+        <li><strong>Alcohol Detection System:</strong> Peer-consulted safety build integrating MQ-series gas sensors and Arduino Nano.</li>
+        <li><strong>VLSI Digital Design &amp; FPGA MAC:</strong> SystemVerilog fundamentals (Naan Mudhalvan), Verilog <code>MAC.v</code> + UART &amp; <code>MAC.ucf</code> (<a href="https://github.com/vishwanathkarunanithi/FPGA" target="_blank" rel="noopener">FPGA Repo ↗</a>), RTL simulations (Synopsys &amp; Xilinx Vivado).</li>
+        <li><strong>Digital Twin &amp; Offline AI:</strong> Built an offline Digital Twin heart monitoring AI and a local offline AI coding assistant.</li>
+        <li><strong>IoT, Robotics &amp; Classroom Beacon:</strong> Otto Blockly Robot (<a href="https://github.com/vishwanathkarunanithi/OTTO_BLOCKY" target="_blank" rel="noopener">GitHub ↗</a>), Classroom Beacon &amp; Spark Dashboard (<a href="https://github.com/vishwanathkarunanithi/Spark-Project-1" target="_blank" rel="noopener">GitHub ↗</a>), Alexa/Sinric Pro home automation, and ESP32 Firebase gas monitoring.</li>
+    </ul>
 </section>
 
 <section id="contact">
-<h2>Contact</h2>
-<form action="mailto:visisiva.09@gmail.com" method="post" enctype="text/plain">
-<input type="text" placeholder="Your Name" required><br><br>
-<input type="email" placeholder="Your Email" required><br><br>
-<textarea placeholder="Your Message" rows="4"></textarea><br><br>
-<button type="submit">Send Message</button>
-</form>
-<p>Email: visisiva.09@gmail.com</p>
-<p>Phone: +91 9345247382</p>
-<p>LinkedIn: linkedin.com/in/vishwanath-karunanithi-087b62308</p>
-<p>GitHub: github.com/vishwanathkarunanithi</p>
+    <h2>Contact</h2>
+    <div class="contact-grid">
+        <form action="mailto:visisiva.09@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your Name" required><br><br>
+            <input type="email" name="email" placeholder="Your Email" required><br><br>
+            <textarea name="message" placeholder="Your Message" rows="4" required></textarea><br><br>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="contact-info">
+            <p><strong>Location:</strong> Chennai, Tamil Nadu, India</p>
+            <p><strong>Email:</strong> <a href="mailto:visisiva.09@gmail.com">visisiva.09@gmail.com</a></p>
+            <p><strong>Phone:</strong> <a href="tel:+919345247382">+91 9345247382</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/vishwanath-karunanithi-087b62308" target="_blank" rel="noopener">linkedin.com/in/vishwanath-karunanithi-087b62308</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com/vishwanathkarunanithi" target="_blank" rel="noopener">github.com/vishwanathkarunanithi</a></p>
+            <p><strong>Resume (PDF):</strong> <a href="Vishwanath_Karunanithi_Resume_2027.pdf" target="_blank">View / Download Resume</a></p>
+        </div>
+    </div>
 </section>
 
+</main>
+
 <footer>
-<p>© 2026 Vishwanath Karunanithi</p>
-<p>Scan for Portfolio and Resume</p>
-<img src="qr_portfolio.png">
-<img src="qr_resume.png">
+    <p>© 2026 Vishwanath Karunanithi • Embedded Systems, LabVIEW (CLAD), VLSI &amp; Edge AI</p>
+    <p>Scan for Portfolio &amp; Resume</p>
+    <div style="display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-top:10px;">
+        <div>
+            <img src="qr_portfolio.png" alt="Portfolio QR Code"><br>
+            <small>Portfolio</small>
+        </div>
+        <div>
+            <img src="qr_resume.png" alt="Resume QR Code"><br>
+            <small>Resume (PDF)</small>
+        </div>
+    </div>
 </footer>
 
 <script>
 function toggleDark(){
     document.body.classList.toggle('dark');
+    try {
+        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    } catch (e) {}
 }
 
-/* ADDED */
+(function initTheme(){
+    try {
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    } catch (e) {}
+})();
+
 function openFull(el){
-    document.getElementById("fullImg").src =
-        el.querySelector("img").src;
-    document.getElementById("fullscreen").style.display = "flex";
+    const img = el.querySelector('img');
+    if (!img) return;
+    document.getElementById('fullImg').src = img.src;
+    document.getElementById('fullscreen').style.display = 'flex';
 }
+
 function closeFull(){
-    document.getElementById("fullscreen").style.display = "none";
+    document.getElementById('fullscreen').style.display = 'none';
+}
+
+function filterProjects(category, btn){
+    const bar = btn.closest('.filter-bar');
+    bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-card').forEach(card => {
+        const cats = (card.getAttribute('data-cat') || '').split(' ');
+        if (category === 'all' || cats.includes(category)) {
+            card.classList.remove('hidden');
+        } else {
+            card.classList.add('hidden');
+        }
+    });
+}
+
+function filterGallery(category, btn){
+    const bar = btn.closest('.filter-bar');
+    bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        const cat = item.getAttribute('data-gcat') || '';
+        if (category === 'all' || cat === category) {
+            item.classList.remove('hidden');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
 }
 </script>
 
